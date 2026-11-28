@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Erkam Uysal">
-<meta property="og:description" content="Bilkent Üniversitesi Bilgisayar Bilimi öğrencisi, bilgisayar olimpiyatı eğitmeni.">
+<meta property="og:description" content="Bilkent Üniversitesi Bilgisayar Bilimi; post-quantum kriptanaliz, bilgisayar olimpiyatları, bina içi konumlama.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://erkam3.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23f6f8fb' stroke='%2314233a' stroke-width='5'/%3E%3Crect x='12' y='34' width='40' height='11' fill='%23ffe36e' transform='rotate(-3 32 40)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%2314233a'%3EEU%3C/text%3E%3C/svg%3E">
@@ -158,6 +158,7 @@ p { margin: 0; max-width: 40em; }
 .k-span.future .shape { fill: none; stroke: var(--ink); stroke-dasharray: 3 2; stroke-width: 1.2; }
 .k-teachspan .shape { fill: var(--pen); stroke: none; opacity: .85; }
 .k-proj .shape { fill: var(--soft); stroke: none; }
+.k-research .shape { fill: var(--paper); stroke: var(--pen); stroke-width: 1.6; }
 .tl-item.hot .shape { stroke: var(--ink); stroke-width: 2.4; }
 .tl-item.hot.point { transform: scale(1.45); }
 .tl-item.hot.bar .shape { opacity: 1; filter: drop-shadow(0 0 0 var(--ink)); }
@@ -192,10 +193,11 @@ svg.play .tl-now, svg.play .tl-now-label { animation: fade .6s ease both; animat
 .sw.teach { background: var(--pen); transform: rotate(45deg); border-radius: 1px; width: 9px; height: 9px; }
 .sw.span { background: var(--ink); border-radius: 2px; width: 18px; height: 6px; }
 .sw.proj { background: var(--soft); border-radius: 2px; width: 18px; height: 6px; }
+.sw.research { border: 1.6px solid var(--pen); border-radius: 2px; width: 18px; height: 7px; }
 
 /* interests */
 .interests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; }
-@media (max-width: 1000px) { .interests { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .interests { grid-template-columns: minmax(0, 1fr); } }
 .interests li { display: grid; gap: 4px; align-content: start; }
 .interests h3 { margin: 0; font: 700 1.02rem/1.3 var(--f-display); }
 .interests p { font-size: .95rem; color: var(--soft); }
@@ -271,8 +273,8 @@ footer { font-size: .85rem; color: var(--soft); }
     <div class="mono" aria-hidden="true"><span>EU</span></div>
     <h1>Erkam Uysal</h1>
     <p class="role">
-      <span class="tr"><b>Bilgisayar Bilimi</b> lisans, Bilkent Üniversitesi<br>Matematik yan dal · Olimpiyat eğitmeni</span>
-      <span class="en"><b>Computer Science</b> undergraduate, Bilkent University<br>Minor in Mathematics · Olympiad instructor</span>
+      <span class="tr"><b>Bilgisayar Bilimi</b>, Bilkent Üniversitesi<br>Lisans ve entegre yüksek lisans · Matematik yan dal</span>
+      <span class="en"><b>Computer Science</b>, Bilkent University<br>B.Sc. and integrated M.Sc. · Minor in Mathematics</span>
     </p>
     <ul class="links">
       <li><a href="https://github.com/erkam3" target="_blank" rel="noopener">GitHub <small>erkam3</small></a></li>
@@ -287,8 +289,8 @@ footer { font-size: .85rem; color: var(--soft); }
 
   <main>
     <section aria-label="Hakkımda / About">
-      <p class="lede tr">Bilkent'te Bilgisayar Bilimi okuyorum. Ortaokuldan beri bilgisayar olimpiyatlarındayım; 2023'ten beri TÜBİTAK kamplarında olimpiyat öğrencilerine algoritma dersi veriyorum.</p>
-      <p class="lede en">I study Computer Science at Bilkent. I have been in informatics olympiads since middle school, and since 2023 I have taught algorithms to olympiad students at TÜBİTAK camps.</p>
+      <p class="lede tr">Bilkent'te Bilgisayar Bilimi okuyorum; entegre yüksek lisansta Abdullah Talayhan ile post-quantum kriptanaliz üzerine çalışıyorum. Ortaokuldan beri bilgisayar olimpiyatlarındayım, 2023'ten beri TÜBİTAK kamplarında ders veriyorum. Haziran 2026'dan beri Hansel'de bina içi konumlama üzerine Ar-Ge yapıyorum.</p>
+      <p class="lede en">I study Computer Science at Bilkent, and in the integrated M.Sc. I work on post-quantum cryptanalysis with Abdullah Talayhan. I have been in informatics olympiads since middle school and have taught at TÜBİTAK camps since 2023. Since June 2026 I have done R&amp;D on indoor positioning at Hansel.</p>
     </section>
 
     <section id="zaman" aria-labelledby="h-tl">
@@ -308,9 +310,32 @@ footer { font-size: .85rem; color: var(--soft); }
         <li><span class="sw silver"></span><span class="tr">gümüş</span><span class="en">silver</span></li>
         <li><span class="sw bronze"></span><span class="tr">bronz</span><span class="en">bronze</span></li>
         <li><span class="sw place"></span><span class="tr">derece</span><span class="en">placement</span></li>
-        <li><span class="sw teach"></span><span class="tr">takım hazırlığı</span><span class="en">team training</span></li>
+        <li><span class="sw teach"></span><span class="tr">öğretim, soru hazırlama</span><span class="en">teaching, problem setting</span></li>
+        <li><span class="sw research"></span><span class="tr">araştırma</span><span class="en">research</span></li>
         <li><span class="sw span"></span><span class="tr">okul / iş</span><span class="en">school / job</span></li>
         <li><span class="sw proj"></span><span class="tr">proje</span><span class="en">project</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-res">
+      <h2 id="h-res"><span class="tr">Araştırma</span><span class="en">Research</span></h2>
+      <ul class="entries">
+        <li class="entry" data-ev="msr">
+          <div class="when"><span class="tr">2026 – bugün</span><span class="en">2026 – now</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Post-quantum kriptanaliz</span><span class="en">Post-quantum cryptanalysis</span></span> <span class="at">· <span class="tr">Entegre yüksek lisans, danışman Dr. Öğr. Üyesi Abdullah Talayhan</span><span class="en">Integrated M.Sc., advised by Asst. Prof. Abdullah Talayhan</span></span></h3>
+            <p class="tr">Post-quantum şemalara belirli durumlarda kuantum algoritmalarıyla saldırmak; odakta lattice tabanlı şemalar. Şu an okuma ve hazırlık aşamasında.</p>
+            <p class="en">Attacking post-quantum schemes with quantum algorithms in specific settings, with a focus on lattice-based schemes. Currently in the reading and preparation stage.</p>
+          </div>
+        </li>
+        <li class="entry" data-ev="sersem">
+          <div class="when">2026</div>
+          <div class="what">
+            <h3><span class="hl">SERSEM++</span> <span class="at">· Poisoned Chalice, ICSE 2027</span></h3>
+            <p class="tr">Ekip çalışması. Kod üreten bir dil modelinin bir dosyayı eğitimde görüp görmediğini modelin iç katmanlarından tahmin etmek (white-box membership inference). 2026'yı kazanan SERSEM'in devamı.</p>
+            <p class="en">Team work. Telling from a code LLM's internal layers whether a file was in its training data (white-box membership inference). A follow-up to SERSEM, the 2026 winner.</p>
+          </div>
+        </li>
       </ul>
     </section>
 
@@ -318,14 +343,44 @@ footer { font-size: .85rem; color: var(--soft); }
       <h2 id="h-int"><span class="tr">İlgi alanları</span><span class="en">Interests</span></h2>
       <ul class="interests">
         <li>
+          <h3><span class="tr">Post-quantum kriptografi</span><span class="en">Post-quantum cryptography</span></h3>
+          <p class="tr">Lattice tabanlı şemalar, LWE, side information kullanan saldırılar.</p>
+          <p class="en">Lattice-based schemes, LWE, attacks that use side information.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Kuantum algoritmaları</span><span class="en">Quantum algorithms</span></h3>
+          <p class="tr">Grover, Shor, quantum sieving ve derinliği sınırlı maliyet modelleri.</p>
+          <p class="en">Grover, Shor, quantum sieving and depth-limited cost models.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Cebir</span><span class="en">Algebra</span></h3>
+          <p class="tr">Grup teorisi ve representation theory; lattice ve ring tabanlı şemaların zemini.</p>
+          <p class="en">Group theory and representation theory, the ground under lattice and ring-based schemes.</p>
+        </li>
+        <li>
           <h3><span class="tr">Algoritmalar ve veri yapıları</span><span class="en">Algorithms and data structures</span></h3>
           <p class="tr">Dinamik programlama, segment ağaçları, metin algoritmaları, çizgeler.</p>
           <p class="en">Dynamic programming, segment trees, string algorithms, graphs.</p>
         </li>
         <li>
-          <h3><span class="tr">Algoritma öğretmek</span><span class="en">Teaching algorithms</span></h3>
-          <p class="tr">Olimpiyat sınıflarına ders, deneme yarışmaları, soru hazırlama.</p>
-          <p class="en">Lectures for olympiad classes, training contests, problem setting.</p>
+          <h3><span class="tr">Soru hazırlama ve öğretim</span><span class="en">Problem setting and teaching</span></h3>
+          <p class="tr">Alt görevli IOI tarzı ve ICPC tarzı sorular, olimpiyat sınıflarına ders.</p>
+          <p class="en">IOI-style problems with subtasks, ICPC-style problems, lectures for olympiad classes.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Olimpiyatların tarihi</span><span class="en">History of olympiads</span></h3>
+          <p class="tr">TÜBİTAK'ın Türkiye'deki bilim olimpiyatlarını nasıl bir çatı altında topladığı.</p>
+          <p class="en">How TÜBİTAK brought Türkiye's science olympiads under one roof.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Dil modellerinde gizlilik</span><span class="en">Privacy in language models</span></h3>
+          <p class="tr">Bir modelin bir veriyle eğitilip eğitilmediğini anlamak (membership inference).</p>
+          <p class="en">Telling whether a model was trained on a given piece of data (membership inference).</p>
+        </li>
+        <li>
+          <h3><span class="tr">Bina içi konumlama</span><span class="en">Indoor positioning</span></h3>
+          <p class="tr">Telefon sensörleriyle kat tespiti; telefonun hareket izini haritaya oturtmak.</p>
+          <p class="en">Floor detection from phone sensors; matching a phone's motion track to the map.</p>
         </li>
         <li>
           <h3><span class="tr">Düşük gecikmeli sistemler</span><span class="en">Low-latency systems</span></h3>
@@ -358,6 +413,22 @@ footer { font-size: .85rem; color: var(--soft); }
             <h3><span class="hl"><span class="tr">Milli takım hazırlığı</span><span class="en">National team training</span></span></h3>
             <p class="tr">2023 ve 2024 IOI takımı ile 2024 EJOI takımı için deneme yarışmaları ve dersler hazırladım.</p>
             <p class="en">Prepared training contests and lectures for the Turkish IOI team in 2023 and 2024 and the EJOI team in 2024.</p>
+          </div>
+        </li>
+        <li class="entry" data-ev="alpoc">
+          <div class="when">2026</div>
+          <div class="what">
+            <h3><span class="hl">ALPOC'26</span> <span class="at">· <span class="tr">ACM Bilkent algoritma alt birimi koordinatörü</span><span class="en">Algorithms sub-branch coordinator, ACM Bilkent</span></span></h3>
+            <p class="tr">Türkiye'deki üniversitelerden en fazla üç kişilik takımlar için ICPC tarzı yarışmayı düzenledim ve soru hazırladım. 3 Ekim'de online eleme, ardından en iyi 15 takımla 17–18 Ekim'de Bilkent'te 14 saatlik final.</p>
+            <p class="en">Organised an ICPC-style contest for teams of up to three from Turkish universities and set problems for it. An online qualifier on 3 October, then a 14-hour on-site final at Bilkent on 17–18 October for the top 15 teams.</p>
+          </div>
+        </li>
+        <li class="entry" data-ev="psetting">
+          <div class="when"><span class="tr">2025 – bugün</span><span class="en">2025 – now</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Olimpiyat soruları</span><span class="en">Olympiad problems</span></span> <span class="at">· TÜBİTAK</span></h3>
+            <p class="tr">TÜBİTAK 2025 ikinci aşama sınavı ve kamplar için alt görevli, CMS'te değerlendirilen IOI tarzı sorular.</p>
+            <p class="en">IOI-style problems with subtasks, judged on CMS, for TÜBİTAK's 2025 second-round exam and the camps.</p>
           </div>
         </li>
       </ul>
@@ -415,6 +486,14 @@ footer { font-size: .85rem; color: var(--soft); }
     <section aria-labelledby="h-exp">
       <h2 id="h-exp"><span class="tr">Deneyim</span><span class="en">Experience</span></h2>
       <ul class="entries">
+        <li class="entry" data-ev="hansel">
+          <div class="when"><span class="tr">Haz 2026 – bugün</span><span class="en">Jun 2026 – now</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Kurucu mühendis, Ar-Ge</span><span class="en">Founding engineer, R&amp;D</span></span> <span class="at">· <a href="https://hanselai.tech" target="_blank" rel="noopener">Hansel</a>, Ankara</span></h3>
+            <p class="tr">Son kilometre teslimatında kuryeleri GPS'in çalışmadığı binaların içinde konumlamak. Barometreyle kat tespiti, barometresi olmayan telefonlarda ivmeölçerle asansör sürüşü tespiti, park tespiti ve telefonun hareket izini gerçek koordinatlara oturtmak üzerinde çalışıyorum.</p>
+            <p class="en">Locating last-mile couriers inside buildings, where GPS fails. I work on floor detection with the barometer, accelerometer-based lift-ride detection for phones without one, parking detection, and matching a phone's motion track to real-world coordinates.</p>
+          </div>
+        </li>
         <li class="entry" data-ev="tankx">
           <div class="when"><span class="tr">Haz – Ağu 2025</span><span class="en">Jun – Aug 2025</span></div>
           <div class="what">
@@ -463,8 +542,10 @@ footer { font-size: .85rem; color: var(--soft); }
           <div class="when">2023 – 2027</div>
           <div class="what">
             <h3><span class="hl"><span class="tr">Bilgisayar Bilimi lisans</span><span class="en">B.Sc. in Computer Science</span></span> <span class="at">· <span class="tr">Bilkent Üniversitesi</span><span class="en">Bilkent University</span></span></h3>
-            <p class="tr">Matematik yan dal. Mezuniyet Haziran 2027'de bekleniyor.</p>
-            <p class="en">Minor in Mathematics. Expected to graduate in June 2027.</p>
+            <p class="tr">Matematik yan dal. Lisans mezuniyeti Haziran 2027'de bekleniyor; ardından entegre yüksek lisans.</p>
+            <p class="en">Minor in Mathematics. B.Sc. expected in June 2027, followed by the integrated M.Sc.</p>
+            <p class="tr muted">Lisansüstü dersler: MATH 523 Cebir I, EEE 533 Rastgele Süreçler. İlgili dersler: CS 470 Kriptografi, IE 458 (Grover ve Shor algoritmaları).</p>
+            <p class="en muted">Graduate courses: MATH 523 Algebra I, EEE 533 Random Processes. Related courses: CS 470 Cryptography, IE 458 (Grover's and Shor's algorithms).</p>
           </div>
         </li>
       </ul>
@@ -498,11 +579,12 @@ footer { font-size: .85rem; color: var(--soft); }
   });
 
   // ---------- timeline data ----------
-  // t = year + fraction of the year. Spans have t and end. "now" is 20 Nov 2026.
-  var NOW = 2026.89, T0 = 2018, T1 = 2027.6;
+  // t = year + fraction of the year. Spans have t and end. "now" is 28 Nov 2026.
+  var NOW = 2026.91, T0 = 2018, T1 = 2027.6;
   var LANES = [
     { tr: 'Yarışmalar', en: 'Contests' },
     { tr: 'Öğretim', en: 'Teaching' },
+    { tr: 'Araştırma', en: 'Research' },
     { tr: 'Okul', en: 'School' },
     { tr: 'İş', en: 'Work' },
     { tr: 'Projeler', en: 'Projects' }
@@ -528,18 +610,24 @@ footer { font-size: .85rem; color: var(--soft); }
     { id: 'camps', lane: 1, t: 2023.6, end: NOW, k: 'teachspan', tr: 'TÜBİTAK kamplarında eğitmen', en: 'Instructor at TÜBİTAK camps' },
     { id: 'teams', lane: 1, t: 2023.55, k: 'teach', tr: 'IOI takımı hazırlığı', en: 'IOI team training' },
     { id: 'teams', lane: 1, t: 2024.5, k: 'teach', tr: 'IOI ve EJOI takımları hazırlığı', en: 'IOI and EJOI team training' },
+    { id: 'psetting', lane: 1, t: 2025.3, k: 'teach', tr: 'TÜBİTAK ikinci aşama soruları', en: 'TÜBİTAK second-round problems' },
+    { id: 'alpoc', lane: 1, t: 2026.77, k: 'teach', tr: "ALPOC'26", en: "ALPOC'26" },
 
-    { id: 'bilkent', lane: 2, t: 2023.7, end: NOW, k: 'span', tr: 'Bilkent, Bilgisayar Bilimi', en: 'Bilkent, Computer Science' },
-    { id: 'bilkent', lane: 2, t: NOW, end: 2027.45, k: 'span', future: true, tr: 'Mezuniyet: Haziran 2027 (beklenen)', en: 'Graduation: June 2027 (expected)' },
+    { id: 'msr', lane: 2, t: 2026.76, end: NOW, k: 'research', tr: 'Post-quantum kriptanaliz, A. Talayhan ile', en: 'Post-quantum cryptanalysis with A. Talayhan' },
+    { id: 'sersem', lane: 2, t: 2026.87, end: NOW, k: 'research', tr: 'SERSEM++ (ICSE 2027)', en: 'SERSEM++ (ICSE 2027)' },
 
-    { id: 'getir', lane: 3, t: 2024.1, end: 2024.62, k: 'span', tr: 'Getir, yazılım stajı', en: 'Getir, software intern' },
-    { id: 'tankx', lane: 3, t: 2025.42, end: 2025.66, k: 'span', tr: 'TankX, kantitatif geliştirici stajı', en: 'TankX, quant developer intern' },
+    { id: 'bilkent', lane: 3, t: 2023.7, end: NOW, k: 'span', tr: 'Bilkent, Bilgisayar Bilimi', en: 'Bilkent, Computer Science' },
+    { id: 'bilkent', lane: 3, t: NOW, end: 2027.45, k: 'span', future: true, tr: 'Mezuniyet: Haziran 2027 (beklenen)', en: 'Graduation: June 2027 (expected)' },
 
-    { id: 'hive', lane: 4, t: 2024.17, end: 2024.45, k: 'proj', tr: 'H.I.V.E.', en: 'H.I.V.E.' },
-    { id: 'cs353', lane: 4, t: 2025.7, end: 2025.97, k: 'proj', tr: 'CS353 veritabanı projesi', en: 'CS353 database project' },
-    { id: 'sched', lane: 4, t: 2025.99, end: 2026.7, k: 'proj', tr: 'Bilkent Scheduler++', en: 'Bilkent Scheduler++' },
-    { id: 'chaos', lane: 4, t: 2026.08, end: 2026.64, k: 'proj', tr: 'Chaos Council', en: 'Chaos Council' },
-    { id: 'ubilo', lane: 4, t: 2026.7, end: NOW, k: 'proj', tr: 'ubilo', en: 'ubilo' }
+    { id: 'getir', lane: 4, t: 2024.1, end: 2024.62, k: 'span', tr: 'Getir, yazılım stajı', en: 'Getir, software intern' },
+    { id: 'tankx', lane: 4, t: 2025.42, end: 2025.66, k: 'span', tr: 'TankX, kantitatif geliştirici stajı', en: 'TankX, quant developer intern' },
+    { id: 'hansel', lane: 4, t: 2026.42, end: NOW, k: 'span', tr: 'Hansel, kurucu mühendis', en: 'Hansel, founding engineer' },
+
+    { id: 'hive', lane: 5, t: 2024.17, end: 2024.45, k: 'proj', tr: 'H.I.V.E.', en: 'H.I.V.E.' },
+    { id: 'cs353', lane: 5, t: 2025.7, end: 2025.97, k: 'proj', tr: 'CS353 veritabanı projesi', en: 'CS353 database project' },
+    { id: 'sched', lane: 5, t: 2025.99, end: 2026.7, k: 'proj', tr: 'Bilkent Scheduler++', en: 'Bilkent Scheduler++' },
+    { id: 'chaos', lane: 5, t: 2026.08, end: 2026.64, k: 'proj', tr: 'Chaos Council', en: 'Chaos Council' },
+    { id: 'ubilo', lane: 5, t: 2026.7, end: NOW, k: 'proj', tr: 'ubilo', en: 'ubilo' }
   ];
 
   var svg = document.getElementById('tl');
