@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Erkam Uysal">
+<meta property="og:description" content="Bilkent Üniversitesi Bilgisayar Bilimi öğrencisi, bilgisayar olimpiyatı eğitmeni.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://erkam3.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23f6f8fb' stroke='%2314233a' stroke-width='5'/%3E%3Crect x='12' y='34' width='40' height='11' fill='%23ffe36e' transform='rotate(-3 32 40)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%2314233a'%3EEU%3C/text%3E%3C/svg%3E">
+<title>Erkam Uysal</title>
+<meta name="description" content="Erkam Uysal: Bilkent Üniversitesi Bilgisayar Bilimi öğrencisi, bilgisayar olimpiyatı eğitmeni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: a maths-notebook page (graph paper). Sticky profile column on the left,
+   content on the right; the 2018→now timeline is the one loud element, and hovering
+   anything on it runs a highlighter over the matching line in the lists. */
+:root {
+  --paper: #f6f8fb;
+  --grid: #e4e9f1;
+  --grid-strong: #d6dee9;
+  --ink: #14233a;
+  --soft: #56657c;
+  --line: #cbd5e2;
+  --pen: #1d4ed8;
+  --marker: #ffe36e;
+  --gold: #c9971c;
+  --silver: #97a1b0;
+  --bronze: #b0672f;
+
+  --f-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-text: "Literata", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e1520; --grid: #142030; --grid-strong: #1a283b; --ink: #e7eef7; --soft: #98a8be;
+    --line: #2b3b51; --pen: #8aabff; --marker: rgba(255, 212, 64, .32);
+    --gold: #e2b440; --silver: #b8c1cd; --bronze: #d38b53; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e1520; --grid: #142030; --grid-strong: #1a283b; --ink: #e7eef7; --soft: #98a8be;
+  --line: #2b3b51; --pen: #8aabff; --marker: rgba(255, 212, 64, .32);
+  --gold: #e2b440; --silver: #b8c1cd; --bronze: #d38b53; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--ink);
+  font: 400 17px/1.6 var(--f-text);
+  -webkit-font-smoothing: antialiased;
+}
+#site[data-lang="tr"] .en, #site[data-lang="en"] .tr { display: none !important; }
+
+a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-block: 56px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 64px;
+}
+
+/* ---------- profile column ---------- */
+.profile { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 40px); align-self: start; display: grid; gap: 20px; }
+.mono {
+  width: 112px; height: 112px;
+  display: grid; place-items: center;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  font: 800 44px/1 var(--f-display);
+  letter-spacing: -.02em;
+  position: relative;
+}
+.mono::after { /* highlighter stroke across the initials */
+  content: ""; position: absolute; left: 14px; right: 14px; top: 56px; height: 18px;
+  background: var(--marker); z-index: 0; transform: rotate(-3deg);
+}
+.mono span { position: relative; z-index: 1; }
+.profile h1 {
+  margin: 0;
+  font: 800 2.3rem/1.02 var(--f-display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.role { margin: 0; color: var(--soft); font-size: .95rem; line-height: 1.5; }
+.role b { color: var(--ink); font-weight: 500; }
+.links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 500 .95rem/1.4 var(--f-display); }
+.links a { text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+.links a:hover { text-decoration: underline; }
+.links small { color: var(--soft); font-weight: 500; font-size: .82rem; }
+
+.lang { display: inline-flex; border: 1.5px solid var(--ink); width: max-content; }
+.lang button {
+  font: 600 .8rem/1 var(--f-display); letter-spacing: .06em;
+  padding: 7px 12px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* ---------- content column ---------- */
+main { min-width: 0; display: grid; gap: 64px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h2 {
+  margin: 0;
+  font: 700 1.05rem/1.2 var(--f-display);
+  letter-spacing: .01em;
+  display: flex; align-items: baseline; gap: 12px;
+}
+h2::after { content: ""; flex: 1; height: 2px; background: var(--ink); transform: translateY(-4px); }
+.lede { margin: 0; font-size: 1.32rem; line-height: 1.5; max-width: 36em; text-wrap: pretty; }
+.lede em { font-style: italic; }
+p { margin: 0; max-width: 40em; }
+.muted { color: var(--soft); }
+
+/* timeline */
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tl-note { font-size: .9rem; color: var(--soft); margin: 0; }
+.replay {
+  font: 600 .8rem/1 var(--f-display); color: var(--pen); background: none; border: 0; cursor: pointer; padding: 4px 0;
+}
+.replay:hover { text-decoration: underline; }
+.tl-wrap { position: relative; overflow-x: auto; overflow-y: visible; margin-inline: -4px; padding: 4px; }
+.tl-wrap svg { display: block; width: 100%; min-width: 640px; height: auto; overflow: visible; }
+.tl-lane-label { font: 600 12px var(--f-display); fill: var(--soft); }
+.tl-year { font: 600 11.5px var(--f-display); fill: var(--soft); font-variant-numeric: tabular-nums; }
+.tl-tick { stroke: var(--line); stroke-width: 1; }
+.tl-axis { stroke: var(--ink); stroke-width: 2; }
+.tl-sep { stroke: var(--line); stroke-dasharray: 2 4; }
+.tl-now { stroke: var(--pen); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.tl-now-label { font: 700 11px var(--f-display); fill: var(--pen); }
+.tl-item { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
+.tl-item.bar { transform-origin: left center; }
+.tl-item .hit { fill: transparent; }
+.tl-item .shape { stroke-width: 1.6; }
+.k-gold .shape { fill: var(--gold); stroke: var(--gold); }
+.k-silver .shape { fill: var(--silver); stroke: var(--silver); }
+.k-bronze .shape { fill: var(--bronze); stroke: var(--bronze); }
+.k-place .shape { fill: var(--paper); stroke: var(--ink); }
+.k-teach .shape { fill: var(--pen); stroke: var(--pen); }
+.k-span .shape { fill: var(--ink); stroke: none; }
+.k-span.future .shape { fill: none; stroke: var(--ink); stroke-dasharray: 3 2; stroke-width: 1.2; }
+.k-teachspan .shape { fill: var(--pen); stroke: none; opacity: .85; }
+.k-proj .shape { fill: var(--soft); stroke: none; }
+.tl-item.hot .shape { stroke: var(--ink); stroke-width: 2.4; }
+.tl-item.hot.point { transform: scale(1.45); }
+.tl-item.hot.bar .shape { opacity: 1; filter: drop-shadow(0 0 0 var(--ink)); }
+.tl-halo { fill: var(--marker); opacity: 0; transition: opacity .2s; }
+.tl-item.hot .tl-halo { opacity: 1; }
+
+svg.play .tl-axis { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: draw 1.4s cubic-bezier(.45,.05,.25,1) forwards; }
+svg.play .tl-item.point { animation: pop .55s cubic-bezier(.2,.8,.2,1.15) both; animation-delay: var(--d); }
+svg.play .tl-item.bar { animation: grow .7s cubic-bezier(.45,.05,.25,1) both; animation-delay: var(--d); }
+svg.play .tl-now, svg.play .tl-now-label { animation: fade .6s ease both; animation-delay: 1.5s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes grow { from { opacity: .2; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.tip {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: var(--ink); color: var(--paper);
+  font: 500 .82rem/1.35 var(--f-display);
+  padding: 6px 9px; max-width: 260px;
+  transform: translate(-50%, calc(-100% - 12px));
+  opacity: 0; transition: opacity .15s;
+}
+.tip b { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.tip.on { opacity: 1; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 .8rem/1.3 var(--f-display); color: var(--soft); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.sw.gold { background: var(--gold); } .sw.silver { background: var(--silver); } .sw.bronze { background: var(--bronze); }
+.sw.place { border: 1.6px solid var(--ink); }
+.sw.teach { background: var(--pen); transform: rotate(45deg); border-radius: 1px; width: 9px; height: 9px; }
+.sw.span { background: var(--ink); border-radius: 2px; width: 18px; height: 6px; }
+.sw.proj { background: var(--soft); border-radius: 2px; width: 18px; height: 6px; }
+
+/* interests */
+.interests { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; }
+@media (max-width: 1000px) { .interests { grid-template-columns: minmax(0, 1fr); } }
+.interests li { display: grid; gap: 4px; align-content: start; }
+.interests h3 { margin: 0; font: 700 1.02rem/1.3 var(--f-display); }
+.interests p { font-size: .95rem; color: var(--soft); }
+
+/* entries: shared by teaching, projects, experience, honors */
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.entry { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 20px; }
+.when { font: 600 .86rem/1.75 var(--f-display); color: var(--soft); }
+.what { min-width: 0; display: grid; gap: 4px; }
+.what h3 { margin: 0; font: 700 1.05rem/1.4 var(--f-display); }
+.what h3 .at { font-weight: 500; color: var(--soft); }
+.what p { font-size: .95rem; }
+.what ul { margin: 2px 0 0; padding-left: 1.1em; font-size: .95rem; display: grid; gap: 3px; }
+.stack { font: 500 .8rem/1.4 var(--f-display); color: var(--soft); }
+
+.hl {
+  background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat;
+  background-position: 0 72%;
+  background-size: 0% 46%;
+  transition: background-size .45s cubic-bezier(.45,.05,.25,1);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+[data-ev] { cursor: default; }
+[data-ev].hot .hl { background-size: 100% 46%; }
+
+/* honors */
+.honors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.honor { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 20px; align-items: baseline; }
+.honor .what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.honor .name { font-size: .98rem; }
+.honor .note { font-size: .85rem; color: var(--soft); }
+.medal {
+  font: 700 .72rem/1 var(--f-display); letter-spacing: .05em;
+  padding: 4px 7px 3px; border-radius: 99px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1.5px solid var(--ink);
+}
+.medal::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c, transparent); box-shadow: inset 0 0 0 1.5px var(--c, var(--ink)); }
+.medal.gold { --c: var(--gold); } .medal.silver { --c: var(--silver); } .medal.bronze { --c: var(--bronze); }
+.subhead { margin: 10px 0 2px; font: 700 .85rem/1.2 var(--f-display); color: var(--soft); }
+
+footer { font-size: .85rem; color: var(--soft); }
+
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 32px 64px; }
+  .profile { position: static; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 20px; }
+  .profile .mono { width: 84px; height: 84px; font-size: 34px; grid-row: span 2; }
+  .profile .mono::after { top: 42px; height: 14px; left: 10px; right: 10px; }
+  .profile .links, .profile .lang, .profile .role { grid-column: 1 / -1; }
+  .links { grid-auto-flow: column; justify-content: start; gap: 18px; }
+  .links small { display: none; }
+  main { gap: 52px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .lede { font-size: 1.15rem; }
+  .interests { grid-template-columns: minmax(0, 1fr); }
+  .entry, .honor { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .profile h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  svg.play * { animation: none !important; }
+  .hl, .tl-item { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="site" data-lang="tr">
+<div class="page">
+
+  <aside class="profile">
+    <div class="mono" aria-hidden="true"><span>EU</span></div>
+    <h1>Erkam Uysal</h1>
+    <p class="role">
+      <span class="tr"><b>Bilgisayar Bilimi</b> lisans, Bilkent Üniversitesi<br>Matematik yan dal · Olimpiyat eğitmeni</span>
+      <span class="en"><b>Computer Science</b> undergraduate, Bilkent University<br>Minor in Mathematics · Olympiad instructor</span>
+    </p>
+    <ul class="links">
+      <li><a href="https://github.com/erkam3" target="_blank" rel="noopener">GitHub <small>erkam3</small></a></li>
+      <li><a href="https://www.linkedin.com/in/erkam3" target="_blank" rel="noopener">LinkedIn <small>in/erkam3</small></a></li>
+      <li><a href="https://ubilo.net" target="_blank" rel="noopener">ubilo <small>ubilo.net</small></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" id="lang-tr" data-set-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </aside>
+
+  <main>
+    <section aria-label="Hakkımda / About">
+      <p class="lede tr">Bilkent'te Bilgisayar Bilimi okuyorum. Ortaokuldan beri bilgisayar olimpiyatlarındayım; 2023'ten beri TÜBİTAK kamplarında olimpiyat öğrencilerine algoritma dersi veriyorum.</p>
+      <p class="lede en">I study Computer Science at Bilkent. I have been in informatics olympiads since middle school, and since 2023 I have taught algorithms to olympiad students at TÜBİTAK camps.</p>
+    </section>
+
+    <section id="zaman" aria-labelledby="h-tl">
+      <div class="tl-head">
+        <h2 id="h-tl" style="flex:1"><span class="tr">2018'den bugüne</span><span class="en">2018 to now</span></h2>
+      </div>
+      <div class="tl-head">
+        <p class="tl-note"><span class="tr">Bir noktanın üstüne gel ya da tıkla; aşağıdaki listede yeri işaretlenir.</span><span class="en">Hover or click a mark to find it in the lists below.</span></p>
+        <button type="button" class="replay" id="replay"><span class="tr">Baştan çiz</span><span class="en">Replay</span></button>
+      </div>
+      <div class="tl-wrap" id="tl-wrap">
+        <svg id="tl" role="img" aria-label="2018–2027 zaman çizelgesi / timeline"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <ul class="legend">
+        <li><span class="sw gold"></span><span class="tr">altın</span><span class="en">gold</span></li>
+        <li><span class="sw silver"></span><span class="tr">gümüş</span><span class="en">silver</span></li>
+        <li><span class="sw bronze"></span><span class="tr">bronz</span><span class="en">bronze</span></li>
+        <li><span class="sw place"></span><span class="tr">derece</span><span class="en">placement</span></li>
+        <li><span class="sw teach"></span><span class="tr">takım hazırlığı</span><span class="en">team training</span></li>
+        <li><span class="sw span"></span><span class="tr">okul / iş</span><span class="en">school / job</span></li>
+        <li><span class="sw proj"></span><span class="tr">proje</span><span class="en">project</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-int">
+      <h2 id="h-int"><span class="tr">İlgi alanları</span><span class="en">Interests</span></h2>
+      <ul class="interests">
+        <li>
+          <h3><span class="tr">Algoritmalar ve veri yapıları</span><span class="en">Algorithms and data structures</span></h3>
+          <p class="tr">Dinamik programlama, segment ağaçları, metin algoritmaları, çizgeler.</p>
+          <p class="en">Dynamic programming, segment trees, string algorithms, graphs.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Algoritma öğretmek</span><span class="en">Teaching algorithms</span></h3>
+          <p class="tr">Olimpiyat sınıflarına ders, deneme yarışmaları, soru hazırlama.</p>
+          <p class="en">Lectures for olympiad classes, training contests, problem setting.</p>
+        </li>
+        <li>
+          <h3><span class="tr">Düşük gecikmeli sistemler</span><span class="en">Low-latency systems</span></h3>
+          <p class="tr">Go ile piyasa yapıcı (market making) model.</p>
+          <p class="en">A market-making model written in Go.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-teach">
+      <h2 id="h-teach"><span class="tr">Öğretim</span><span class="en">Teaching</span></h2>
+      <ul class="entries">
+        <li class="entry" data-ev="camps">
+          <div class="when"><span class="tr">2023 – bugün</span><span class="en">2023 – now</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Eğitmen ve mentor</span><span class="en">Instructor and mentor</span></span> <span class="at">· <span class="tr">TÜBİTAK bilgisayar olimpiyatı kampları</span><span class="en">TÜBİTAK informatics olympiad camps</span></span></h3>
+            <ul class="tr">
+              <li>Yılda iki kez yapılan iki haftalık kamplarda 20+ kişilik sınıflara algoritma ve veri yapıları dersi.</li>
+              <li>IOI, EJOI ve EGOI'de Türkiye'yi temsil eden öğrencilerle çalıştım.</li>
+            </ul>
+            <ul class="en">
+              <li>Algorithms and data structures lectures for classes of 20+ at two-week camps held twice a year.</li>
+              <li>Worked with students who represented Türkiye at IOI, EJOI and EGOI.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="entry" data-ev="teams">
+          <div class="when">2023, 2024</div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Milli takım hazırlığı</span><span class="en">National team training</span></span></h3>
+            <p class="tr">2023 ve 2024 IOI takımı ile 2024 EJOI takımı için deneme yarışmaları ve dersler hazırladım.</p>
+            <p class="en">Prepared training contests and lectures for the Turkish IOI team in 2023 and 2024 and the EJOI team in 2024.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-proj">
+      <h2 id="h-proj"><span class="tr">Projeler</span><span class="en">Projects</span></h2>
+      <ul class="entries">
+        <li class="entry" data-ev="ubilo">
+          <div class="when"><span class="tr">2026 – bugün</span><span class="en">2026 – now</span></div>
+          <div class="what">
+            <h3><a class="hl" href="https://ubilo.net" target="_blank" rel="noopener">ubilo</a></h3>
+            <p class="tr">Türkiye bilgisayar olimpiyatı kamplarının eğitim platformu: kamp programı, sorular, gönderimler, puan tabloları. Değerlendirme IOI'nin kullandığı CMS'te yapılıyor. Hâlâ yapım aşamasında.</p>
+            <p class="en">A training platform for Türkiye's informatics olympiad camps: schedule, problems, submissions, standings. Judging runs on CMS, the system IOI uses. Still being built.</p>
+            <div class="stack">SvelteKit · Node · Fastify · PostgreSQL · CMS</div>
+          </div>
+        </li>
+        <li class="entry" data-ev="chaos">
+          <div class="when">2026</div>
+          <div class="what">
+            <h3><span class="hl">Chaos Council</span></h3>
+            <p class="tr">Kamplarda oynanan, vampir-köylü tarzı bir rol yapma oyununun mobil uygulaması.</p>
+            <p class="en">A mobile app for a werewolf-style social deduction game we play at camps.</p>
+            <div class="stack">Expo · Supabase</div>
+          </div>
+        </li>
+        <li class="entry" data-ev="sched">
+          <div class="when">2025 – 2026</div>
+          <div class="what">
+            <h3><span class="hl">Bilkent Scheduler++</span></h3>
+            <p class="tr">Bilkent'in ders ve şube verisini çeken bir kazıyıcı ile üstüne kurulu ders programı planlayıcısı.</p>
+            <p class="en">A scraper for Bilkent's course and section data, with a schedule planner built on it.</p>
+            <div class="stack">Python · Next.js · Supabase</div>
+          </div>
+        </li>
+        <li class="entry" data-ev="cs353">
+          <div class="when"><span class="tr">Güz 2025</span><span class="en">Fall 2025</span></div>
+          <div class="what">
+            <h3><a class="hl" href="https://github.com/erkam3/CS353-project" target="_blank" rel="noopener"><span class="tr">Veritabanı dersi projesi</span><span class="en">Database course project</span></a> <span class="at">· CS353</span></h3>
+            <div class="stack">TypeScript · PostgreSQL</div>
+          </div>
+        </li>
+        <li class="entry" data-ev="hive">
+          <div class="when">2024</div>
+          <div class="what">
+            <h3><a class="hl" href="https://github.com/erkam3/HIVE" target="_blank" rel="noopener">H.I.V.E.</a></h3>
+            <p class="tr">Programlama soruları eklenip çözülen bir masaüstü uygulaması; altı kişilik ekip. Kodu derleyici API'leriyle test edip yapay zekâyla geri bildirim veriyor.</p>
+            <p class="en">A desktop app for posting and solving programming questions, built by a team of six. It tests code through compiler APIs and gives AI feedback.</p>
+            <div class="stack">Java · JavaFX · Firebase</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp"><span class="tr">Deneyim</span><span class="en">Experience</span></h2>
+      <ul class="entries">
+        <li class="entry" data-ev="tankx">
+          <div class="when"><span class="tr">Haz – Ağu 2025</span><span class="en">Jun – Aug 2025</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Kantitatif geliştirici stajyeri</span><span class="en">Quantitative developer intern</span></span> <span class="at">· TankX, İstanbul</span></h3>
+            <p class="tr">Go ile kârlı çalışan bir piyasa yapıcı model geliştirdim; gecikmeyi düşürmek için kritik yolları eşzamanlılıkla hızlandırdım.</p>
+            <p class="en">Built and maintained a profitable market-making model in Go, using concurrency to cut latency on the critical paths.</p>
+          </div>
+        </li>
+        <li class="entry" data-ev="getir">
+          <div class="when"><span class="tr">Şub – Ağu 2024</span><span class="en">Feb – Aug 2024</span></div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Yazılım mühendisi stajyeri</span><span class="en">Software engineer intern</span></span> <span class="at">· Getir, İstanbul</span></h3>
+            <p class="tr">10.000+ kuryenin durum sürelerini kübik yerine doğrusal zamanda hesaplayan bir algoritma yazdım. 1M+ siparişte adres uyuşmazlıklarını bulan bir analiz hazırladım.</p>
+            <p class="en">Wrote a linear-time algorithm for the status durations of 10,000+ couriers, replacing a cubic one. Found address mismatches across 1M+ orders in a data report.</p>
+            <div class="stack">Go · AWS · PostgreSQL · Pandas</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-hon">
+      <h2 id="h-hon"><span class="tr">Ödüller</span><span class="en">Honors</span></h2>
+      <ul class="honors">
+        <li class="subhead"><span class="tr">Uluslararası olimpiyatlar</span><span class="en">International olympiads</span></li>
+        <li class="honor" data-ev="boi"><div class="when">2022</div><div class="what"><span class="medal silver"><span class="tr">GÜMÜŞ</span><span class="en">SILVER</span></span><span class="name hl"><span class="tr">Balkan Bilgisayar Olimpiyatı (BOI)</span><span class="en">Balkan Olympiad in Informatics (BOI)</span></span><span class="note"><span class="tr">Türk öğrenciler arasında 1.</span><span class="en">1st among Turkish students</span></span></div></li>
+        <li class="honor" data-ev="ejoi"><div class="when">2020</div><div class="what"><span class="medal bronze"><span class="tr">BRONZ</span><span class="en">BRONZE</span></span><span class="name hl"><span class="tr">Avrupa Gençler Bilgisayar Olimpiyatı (EJOI)</span><span class="en">European Junior Olympiad in Informatics (EJOI)</span></span><span class="note"><span class="tr">Türk öğrenciler arasında 1.</span><span class="en">1st among Turkish students</span></span></div></li>
+        <li class="honor" data-ev="jboi"><div class="when">2020</div><div class="what"><span class="medal silver"><span class="tr">GÜMÜŞ</span><span class="en">SILVER</span></span><span class="name hl"><span class="tr">Balkan Gençler Bilgisayar Olimpiyatı (JBOI)</span><span class="en">Junior Balkan Olympiad in Informatics (JBOI)</span></span></div></li>
+
+        <li class="subhead"><span class="tr">Türkiye</span><span class="en">Türkiye</span></li>
+        <li class="honor" data-ev="ioisel"><div class="when">2021 – 2023</div><div class="what"><span class="medal">5.</span><span class="name hl"><span class="tr">IOI takım seçmesi, üç yıl üst üste</span><span class="en">IOI team selection, three years running</span></span></div></li>
+        <li class="honor" data-ev="noi"><div class="when">2020 – 2022</div><div class="what"><span class="medal silver"><span class="tr">GÜMÜŞ</span><span class="en">SILVER</span></span><span class="name hl"><span class="tr">Ulusal Bilgisayar Olimpiyatı, üç yıl</span><span class="en">National Olympiad in Informatics, three years</span></span></div></li>
+        <li class="honor" data-ev="ejoisel"><div class="when">2019, 2020</div><div class="what"><span class="medal">1.</span><span class="name hl"><span class="tr">EJOI takım seçmesi</span><span class="en">EJOI team selection</span></span></div></li>
+        <li class="honor" data-ev="jr"><div class="when">2018, 2019</div><div class="what"><span class="medal gold"><span class="tr">ALTIN</span><span class="en">GOLD</span></span><span class="name hl"><span class="tr">Ulusal Ortaokul Bilgisayar Olimpiyatı</span><span class="en">National Junior Olympiad in Informatics</span></span><span class="note"><span class="tr">2019'da 1.</span><span class="en">1st in 2019</span></span></div></li>
+
+        <li class="subhead"><span class="tr">Üniversite yarışmaları</span><span class="en">University contests</span></li>
+        <li class="honor" data-ev="huprog"><div class="when">2024</div><div class="what"><span class="medal">2.</span><span class="name hl">HUPROG'24</span><span class="note"><span class="tr">247 katılımcı</span><span class="en">247 participants</span></span></div></li>
+        <li class="honor" data-ev="seerc"><div class="when">2023</div><div class="what"><span class="medal"><span class="tr">MANSİYON</span><span class="en">HON. MENTION</span></span><span class="name hl">ICPC SEERC 2023</span></div></li>
+        <li class="honor" data-ev="algocomp"><div class="when">2023</div><div class="what"><span class="medal">1.</span><span class="name hl">İTÜ ACM algoComp'23</span><span class="note"><span class="tr">iki kişilik takım</span><span class="en">team of two</span></span></div></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-edu">
+      <h2 id="h-edu"><span class="tr">Eğitim</span><span class="en">Education</span></h2>
+      <ul class="entries">
+        <li class="entry" data-ev="bilkent">
+          <div class="when">2023 – 2027</div>
+          <div class="what">
+            <h3><span class="hl"><span class="tr">Bilgisayar Bilimi lisans</span><span class="en">B.Sc. in Computer Science</span></span> <span class="at">· <span class="tr">Bilkent Üniversitesi</span><span class="en">Bilkent University</span></span></h3>
+            <p class="tr">Matematik yan dal. Mezuniyet Haziran 2027'de bekleniyor.</p>
+            <p class="en">Minor in Mathematics. Expected to graduate in June 2027.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span class="tr">Son güncelleme: Kasım 2026</span><span class="en">Last updated: November 2026</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  // ---------- language ----------
+  var body = document.getElementById('site');
+  function setLang(l) {
+    body.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l));
+    });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (window.__tlBuild) window.__tlBuild(false);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var nav = (navigator.language || 'tr').toLowerCase();
+  setLang(saved || (nav.indexOf('tr') === 0 ? 'tr' : 'en'));
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  // ---------- timeline data ----------
+  // t = year + fraction of the year. Spans have t and end. "now" is 20 Nov 2026.
+  var NOW = 2026.89, T0 = 2018, T1 = 2027.6;
+  var LANES = [
+    { tr: 'Yarışmalar', en: 'Contests' },
+    { tr: 'Öğretim', en: 'Teaching' },
+    { tr: 'Okul', en: 'School' },
+    { tr: 'İş', en: 'Work' },
+    { tr: 'Projeler', en: 'Projects' }
+  ];
+  var EV = [
+    { id: 'jr', lane: 0, t: 2018.35, k: 'gold', tr: 'Ortaokul olimpiyatı, altın', en: 'Junior national olympiad, gold' },
+    { id: 'ejoisel', lane: 0, t: 2019.2, k: 'place', tr: 'EJOI takım seçmesi, 1.', en: 'EJOI team selection, 1st' },
+    { id: 'jr', lane: 0, t: 2019.4, k: 'gold', tr: 'Ortaokul olimpiyatı, altın ve 1.', en: 'Junior national olympiad, gold, 1st' },
+    { id: 'noi', lane: 0, t: 2020.05, k: 'silver', tr: 'Ulusal olimpiyat, gümüş', en: 'National olympiad, silver' },
+    { id: 'ejoisel', lane: 0, t: 2020.25, k: 'place', tr: 'EJOI takım seçmesi, 1.', en: 'EJOI team selection, 1st' },
+    { id: 'jboi', lane: 0, t: 2020.5, k: 'silver', tr: 'JBOI, gümüş', en: 'JBOI, silver' },
+    { id: 'ejoi', lane: 0, t: 2020.75, k: 'bronze', tr: 'EJOI, bronz', en: 'EJOI, bronze' },
+    { id: 'noi', lane: 0, t: 2021.05, k: 'silver', tr: 'Ulusal olimpiyat, gümüş', en: 'National olympiad, silver' },
+    { id: 'ioisel', lane: 0, t: 2021.35, k: 'place', tr: 'IOI takım seçmesi, 5.', en: 'IOI team selection, 5th' },
+    { id: 'noi', lane: 0, t: 2022.05, k: 'silver', tr: 'Ulusal olimpiyat, gümüş', en: 'National olympiad, silver' },
+    { id: 'ioisel', lane: 0, t: 2022.35, k: 'place', tr: 'IOI takım seçmesi, 5.', en: 'IOI team selection, 5th' },
+    { id: 'boi', lane: 0, t: 2022.6, k: 'silver', tr: 'BOI, gümüş', en: 'BOI, silver' },
+    { id: 'algocomp', lane: 0, t: 2023.15, k: 'place', tr: 'İTÜ algoComp, 1.', en: 'ITU algoComp, 1st' },
+    { id: 'ioisel', lane: 0, t: 2023.35, k: 'place', tr: 'IOI takım seçmesi, 5.', en: 'IOI team selection, 5th' },
+    { id: 'seerc', lane: 0, t: 2023.8, k: 'place', tr: 'ICPC SEERC, mansiyon', en: 'ICPC SEERC, honorable mention' },
+    { id: 'huprog', lane: 0, t: 2024.3, k: 'place', tr: "HUPROG'24, 2.", en: "HUPROG'24, 2nd" },
+
+    { id: 'camps', lane: 1, t: 2023.6, end: NOW, k: 'teachspan', tr: 'TÜBİTAK kamplarında eğitmen', en: 'Instructor at TÜBİTAK camps' },
+    { id: 'teams', lane: 1, t: 2023.55, k: 'teach', tr: 'IOI takımı hazırlığı', en: 'IOI team training' },
+    { id: 'teams', lane: 1, t: 2024.5, k: 'teach', tr: 'IOI ve EJOI takımları hazırlığı', en: 'IOI and EJOI team training' },
+
+    { id: 'bilkent', lane: 2, t: 2023.7, end: NOW, k: 'span', tr: 'Bilkent, Bilgisayar Bilimi', en: 'Bilkent, Computer Science' },
+    { id: 'bilkent', lane: 2, t: NOW, end: 2027.45, k: 'span', future: true, tr: 'Mezuniyet: Haziran 2027 (beklenen)', en: 'Graduation: June 2027 (expected)' },
+
+    { id: 'getir', lane: 3, t: 2024.1, end: 2024.62, k: 'span', tr: 'Getir, yazılım stajı', en: 'Getir, software intern' },
+    { id: 'tankx', lane: 3, t: 2025.42, end: 2025.66, k: 'span', tr: 'TankX, kantitatif geliştirici stajı', en: 'TankX, quant developer intern' },
+
+    { id: 'hive', lane: 4, t: 2024.17, end: 2024.45, k: 'proj', tr: 'H.I.V.E.', en: 'H.I.V.E.' },
+    { id: 'cs353', lane: 4, t: 2025.7, end: 2025.97, k: 'proj', tr: 'CS353 veritabanı projesi', en: 'CS353 database project' },
+    { id: 'sched', lane: 4, t: 2025.99, end: 2026.7, k: 'proj', tr: 'Bilkent Scheduler++', en: 'Bilkent Scheduler++' },
+    { id: 'chaos', lane: 4, t: 2026.08, end: 2026.64, k: 'proj', tr: 'Chaos Council', en: 'Chaos Council' },
+    { id: 'ubilo', lane: 4, t: 2026.7, end: NOW, k: 'proj', tr: 'ubilo', en: 'ubilo' }
+  ];
+
+  var svg = document.getElementById('tl');
+  var wrap = document.getElementById('tl-wrap');
+  var tip = document.getElementById('tip');
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 760, L = 84, R = 14, TOP = 26, ROW = 13, LANE_PAD = 9;
+  function x(t) { return L + (t - T0) / (T1 - T0) * (W - L - R); }
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var a in attrs) n.setAttribute(a, attrs[a]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function fmtYear(e) {
+    function y(t) { return Math.floor(t + 1e-6); }
+    if (e.end == null) return String(y(e.t));
+    if (e.end === NOW) return y(e.t) + ' – ' + (body.getAttribute('data-lang') === 'tr' ? 'bugün' : 'now');
+    return y(e.t) === y(e.end) ? String(y(e.t)) : y(e.t) + ' – ' + y(e.end);
+  }
+
+  // Pack items of each lane into sub-rows so nothing overlaps (pixels, not years).
+  function pack() {
+    var rows = LANES.map(function () { return []; });
+    var MIN_GAP = 4, DOT = 13;
+    EV.forEach(function (e) {
+      var a = x(e.t) - (e.end == null ? DOT / 2 : 0);
+      var b = e.end == null ? x(e.t) + DOT / 2 : x(e.end);
+      if (e.future) { e.row = rowOf(e.id); return; }
+      var lane = rows[e.lane], r = 0;
+      while (lane[r] && lane[r].some(function (s) { return a < s[1] + MIN_GAP && b > s[0] - MIN_GAP; })) r++;
+      (lane[r] = lane[r] || []).push([a, b]);
+      e.row = r;
+    });
+    function rowOf(id) { for (var i = 0; i < EV.length; i++) if (EV[i].id === id && EV[i].row != null) return EV[i].row; return 0; }
+    return rows.map(function (r) { return Math.max(1, r.length); });
+  }
+
+  function build(animate) {
+    var counts = pack();
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var lang = body.getAttribute('data-lang');
+    var laneTop = [], y = TOP;
+    counts.forEach(function (c, i) { laneTop[i] = y; y += LANE_PAD * 2 + c * ROW; });
+    var axisY = y + 4, H = axisY + 26;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    var grid = el('g', {}, svg);
+    for (var yr = T0; yr <= 2027; yr++) {
+      el('line', { x1: x(yr), x2: x(yr), y1: TOP - 6, y2: axisY, class: 'tl-tick' }, grid);
+      var tx = el('text', { x: x(yr) + 4, y: axisY + 18, class: 'tl-year' }, grid);
+      tx.textContent = yr;
+    }
+    LANES.forEach(function (ln, i) {
+      if (i > 0) el('line', { x1: 0, x2: W - R, y1: laneTop[i], y2: laneTop[i], class: 'tl-sep' }, grid);
+      var t = el('text', { x: 0, y: laneTop[i] + LANE_PAD + ROW / 2 + 4, class: 'tl-lane-label' }, grid);
+      t.textContent = ln[lang];
+    });
+    el('line', { x1: L - 6, x2: W - R, y1: axisY, y2: axisY, class: 'tl-axis' }, svg);
+    el('line', { x1: x(NOW), x2: x(NOW), y1: TOP - 14, y2: axisY, class: 'tl-now' }, svg);
+    var nl = el('text', { x: x(NOW), y: TOP - 18, class: 'tl-now-label', 'text-anchor': 'middle' }, svg);
+    nl.textContent = lang === 'tr' ? 'bugün' : 'now';
+
+    var items = el('g', {}, svg);
+    EV.forEach(function (e) {
+      var cy = laneTop[e.lane] + LANE_PAD + e.row * ROW + ROW / 2;
+      var isBar = e.end != null;
+      var g = el('g', { class: 'tl-item ' + (isBar ? 'bar' : 'point') + ' k-' + e.k + (e.future ? ' future' : ''), 'data-ev': e.id, tabindex: 0, role: 'button' }, items);
+      g.style.setProperty('--d', (0.25 + (e.t - T0) / (T1 - T0) * 1.1).toFixed(2) + 's');
+      if (isBar) {
+        var w = Math.max(6, x(e.end) - x(e.t));
+        el('rect', { x: x(e.t) - 3, y: cy - 7, width: w + 6, height: 14, rx: 3, class: 'tl-halo' }, g);
+        el('rect', { x: x(e.t), y: cy - 3.5, width: w, height: 7, rx: 2, class: 'shape' }, g);
+        el('rect', { x: x(e.t), y: cy - 7, width: w, height: 14, class: 'hit' }, g);
+      } else if (e.k === 'teach') {
+        el('circle', { cx: x(e.t), cy: cy, r: 8, class: 'tl-halo' }, g);
+        el('rect', { x: x(e.t) - 4, y: cy - 4, width: 8, height: 8, transform: 'rotate(45 ' + x(e.t) + ' ' + cy + ')', class: 'shape' }, g);
+        el('circle', { cx: x(e.t), cy: cy, r: 8, class: 'hit' }, g);
+      } else {
+        el('circle', { cx: x(e.t), cy: cy, r: 8, class: 'tl-halo' }, g);
+        el('circle', { cx: x(e.t), cy: cy, r: 4.6, class: 'shape' }, g);
+        el('circle', { cx: x(e.t), cy: cy, r: 8, class: 'hit' }, g);
+      }
+      g.__ev = e;
+      g.__pos = { x: isBar ? (x(e.t) + x(e.end)) / 2 : x(e.t), y: cy };
+      g.setAttribute('aria-label', fmtYear(e) + ': ' + e[lang]);
+    });
+
+    svg.classList.remove('play');
+    if (animate) { void svg.getBoundingClientRect(); svg.classList.add('play'); }
+  }
+  window.__tlBuild = build;
+
+  // ---------- linking timeline <-> lists ----------
+  function hot(id, on) {
+    document.querySelectorAll('[data-ev="' + id + '"]').forEach(function (n) { n.classList.toggle('hot', on); });
+  }
+  function showTip(g) {
+    var e = g.__ev, lang = body.getAttribute('data-lang');
+    var sx = svg.getBoundingClientRect().width / W;
+    var wr = wrap.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+    tip.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = fmtYear(e);
+    tip.appendChild(b); tip.appendChild(document.createTextNode(e[lang]));
+    tip.style.left = (sr.left - wr.left + wrap.scrollLeft + g.__pos.x * sx) + 'px';
+    tip.style.top = (sr.top - wr.top + g.__pos.y * sx) + 'px';
+    tip.classList.add('on');
+  }
+  function hideTip() { tip.classList.remove('on'); }
+  function itemFrom(target) { var n = target.closest && target.closest('.tl-item'); return n && svg.contains(n) ? n : null; }
+  var cur = null;
+  function enter(g) { if (cur === g) return; leave(); cur = g; hot(g.__ev.id, true); showTip(g); }
+  function leave() { if (!cur) return; hot(cur.__ev.id, false); hideTip(); cur = null; }
+  svg.addEventListener('pointerover', function (ev) { var g = itemFrom(ev.target); if (g) enter(g); });
+  svg.addEventListener('pointerout', function (ev) { var g = itemFrom(ev.target); if (g && !g.contains(ev.relatedTarget)) leave(); });
+  svg.addEventListener('focusin', function (ev) { var g = itemFrom(ev.target); if (g) enter(g); });
+  svg.addEventListener('focusout', leave);
+  function jump(g) {
+    var target = document.querySelector('main li[data-ev="' + g.__ev.id + '"]');
+    if (!target) return;
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    target.classList.add('hot');
+    setTimeout(function () { target.classList.remove('hot'); }, 1800);
+  }
+  svg.addEventListener('click', function (ev) { var g = itemFrom(ev.target); if (g) jump(g); });
+  svg.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var g = itemFrom(ev.target); if (g) { ev.preventDefault(); jump(g); }
+  });
+
+  document.querySelectorAll('main li[data-ev]').forEach(function (li) {
+    var id = li.getAttribute('data-ev');
+    li.addEventListener('mouseenter', function () { hot(id, true); });
+    li.addEventListener('mouseleave', function () { hot(id, false); });
+  });
+
+  document.getElementById('replay').addEventListener('click', function () { build(true); });
+  build(true);
+})();
+</script>
+</div>
+
+</body>
+</html>
